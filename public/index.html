@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9ebd8">
+  <meta name="description" content="A playful prototype for founders curious about where their brand stands.">
+  <title>Brand Standings — a Jammie prototype</title>
+  <link rel="icon" href="/assets/jammie-still.png" type="image/png">
+  <link rel="preload" href="/assets/sofia-sans-extra-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/lid-scroll.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Jammie home"><img src="/assets/jammie-wordmark.svg" alt="Jammie"></a>
+    </header>
+
+    <main>
+      <section class="landing" id="landing" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="star">✳</span> THE BRAND MARKETING LEADERBOARD</p>
+          <h1 id="hero-title">how does<br>your brand<br>stack up<span>?</span></h1>
+          <p class="hero-description">Drop your website or reel. See where your brand lands, then challenge another founder.</p>
+          <p class="prototype-note"><span></span> PROTOTYPE · SAMPLE STANDINGS</p>
+        </div>
+        <div class="hero-action">
+          <div class="mascot-wrap" aria-hidden="true">
+            <span class="mascot-spark spark-one">✳</span>
+            <svg class="mascot-art" viewBox="-14 -30 156 180" focusable="false">
+              <use class="mascot-face mascot-happy" href="/assets/jammie-jar.svg#happy-body"/>
+              <use class="mascot-face mascot-heart" href="/assets/jammie-jar.svg#heart-body"/>
+              <use class="mascot-face mascot-shocked" href="/assets/jammie-jar.svg#shocked-body"/>
+              <use class="mascot-face mascot-wink" href="/assets/jammie-jar.svg#wink-body"/>
+              <g class="mascot-lid">
+                <use class="mascot-face mascot-happy" href="/assets/jammie-jar.svg#happy-lid"/>
+                <use class="mascot-face mascot-heart" href="/assets/jammie-jar.svg#heart-lid"/>
+                <use class="mascot-face mascot-shocked" href="/assets/jammie-jar.svg#shocked-lid"/>
+                <use class="mascot-face mascot-wink" href="/assets/jammie-jar.svg#wink-lid"/>
+              </g>
+            </svg>
+            <span class="mascot-spark spark-two">✦</span>
+          </div>
+          <form class="entry-card" id="rank-form" novalidate>
+            <fieldset class="type-switch">
+              <legend class="sr-only">Choose a link type</legend>
+              <label><input type="radio" name="type" value="website" checked><span>↗ &nbsp; Website</span></label>
+              <label><input type="radio" name="type" value="reel"><span>▷ &nbsp; Instagram reel</span></label>
+            </fieldset>
+            <label class="sr-only" for="rank-url">Website or Instagram reel URL</label>
+            <input class="url-input" id="rank-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="Enter your website or reel URL" required>
+            <p id="rank-error" class="form-error" role="alert"></p>
+            <button class="button button-red" id="rank-submit" type="submit"><span id="rank-submit-label">Rank my brand</span><span aria-hidden="true">↗</span></button>
+            <p class="entry-footnote">No sign-up required. <button id="demo-button" type="button">Try a sample</button></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="result" class="result" hidden aria-labelledby="result-title">
+        <div class="result-intro">
+          <p class="eyebrow"><span class="star">✳</span> THE BRAND MARKETING LEADERBOARD</p>
+          <p class="demo-label" id="result-demo">SAMPLE STANDINGS</p>
+          <h2 id="result-title" tabindex="-1">Your brand</h2>
+          <p class="rank-heading">ranks <span id="result-rank">#14</span><span class="rank-spark" aria-hidden="true">✳</span></p>
+          <p class="result-description">Your sector · <span id="result-sector">market</span></p>
+          <p id="sector-note" class="result-disclaimer" hidden></p>
+          <div class="result-mascot" aria-hidden="true"><img src="/assets/jammie-happy.svg" alt=""></div>
+        </div>
+        <div class="result-content">
+          <div class="board-header"><span>RANK</span><span>BRAND <small>(ANONYMOUS)</small></span><span>SCORE</span></div>
+          <div id="result-peers" class="standings" aria-label="Illustrative leaderboard"></div>
+          <p class="percentile-caption"><span id="result-percentile-gap"></span> percentile points to the top 1%</p>
+          <span id="result-score" class="sr-only"></span>
+          <div class="result-actions">
+            <div id="story-panel" class="story-panel" hidden>
+              <a id="story-preview-link" download="brand-standings-story.png" aria-label="Download your Story card"><img id="story-preview" alt="Your personalised Story card" width="108" height="192"></a>
+              <div><h3>Your Story card</h3>
+                <button class="button button-outline" id="share-button" type="button">Share Story card</button>
+                <a id="story-download" download="brand-standings-story.png">Save Story PNG</a>
+              </div>
+            </div>
+            <a class="button button-red" id="waitlist-link" href="https://jammie.ai/?utm_source=viralhack&amp;utm_campaign=brand-standings" target="_blank" rel="noopener">See how to grow <span aria-hidden="true">↗</span></a>
+            <div class="share-options"><a id="share-download" href="#" download="brand-standings.png">↓ Save feed PNG</a><button id="copy-link" type="button">Copy challenge link</button><a id="share-whatsapp" href="#" target="_blank" rel="noopener">↗ WhatsApp</a><button id="try-again" type="button">Try another brand</button></div>
+            <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+          </div>
+          <canvas id="share-card" width="1080" height="1350" hidden></canvas>
+        </div>
+      </section>
+      <noscript><p class="noscript">Please enable JavaScript to try the prototype.</p></noscript>
+    </main>
+    <footer><a id="footer-waitlist" class="jammie-badge" href="https://jammie.ai/?utm_source=viralhack&amp;utm_campaign=brand-standings" target="_blank" rel="noopener"><img src="/assets/jammie-happy.svg" alt=""> <span>made with <strong>jammie</strong></span></a></footer>
+  </div>
+</body>
+</html>

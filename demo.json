@@ -1,0 +1,23 @@
+{
+  "brands": [
+    { "domain": "nike.com", "name": "Nike", "sector": "Sneakers & footwear" },
+    { "domain": "adidas.com", "name": "Adidas", "sector": "Sneakers & footwear" },
+    { "domain": "puma.com", "name": "Puma", "sector": "Sneakers & footwear" },
+    { "domain": "campusshoes.com", "name": "Campus", "sector": "Sneakers & footwear" },
+    { "domain": "wearcomet.com", "name": "Comet", "sector": "Sneakers & footwear" },
+    { "domain": "gullylabs.com", "name": "Gully Labs", "sector": "Sneakers & footwear" },
+    { "domain": "neemans.com", "name": "Neeman's", "sector": "Sneakers & footwear" },
+    { "domain": "theordinary.com", "name": "The Ordinary", "sector": "Skincare" },
+    { "domain": "beminimalist.co", "name": "Minimalist", "sector": "Skincare" },
+    { "domain": "mamaearth.in", "name": "Mamaearth", "sector": "Skincare" },
+    { "domain": "coca-cola.com", "name": "Coca-Cola", "sector": "Food & beverage" },
+    { "domain": "amul.com", "name": "Amul", "sector": "Food & beverage" },
+    { "domain": "thewholetruthfoods.com", "name": "The Whole Truth", "sector": "Food & beverage" },
+    { "domain": "uniqlo.com", "name": "Uniqlo", "sector": "Apparel" },
+    { "domain": "snitch.com", "name": "SNITCH", "sector": "Apparel" },
+    { "domain": "bewakoof.com", "name": "Bewakoof", "sector": "Apparel" },
+    { "domain": "salesforce.com", "name": "Salesforce", "sector": "Software" },
+    { "domain": "zoho.com", "name": "Zoho", "sector": "Software" },
+    { "domain": "freshworks.com", "name": "Freshworks", "sector": "Software" }
+  ]
+}
