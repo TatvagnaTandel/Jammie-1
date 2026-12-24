@@ -1,3 +1,4 @@
+import { eligible } from './sector-common.mjs';
 import { detectSector, detectFromText } from './sector.mjs';
 import { inspectReel } from './reel.mjs';
 
@@ -13,8 +14,7 @@ export function parseInput(value, type) {
   }
   const host = url.hostname.toLowerCase().replace(/^www\./, '').replace(/\.$/, '');
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port ||
-      !/^(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,63}$/.test(host) ||
-      /\.(?:local|localhost|internal|test|invalid)$/.test(host)) {
+      !eligible(host) || !/\.[a-z]+$/.test(host)) {
     throw new Error('Enter a public website or Instagram reel link.');
   }
   if (type === 'website') {
