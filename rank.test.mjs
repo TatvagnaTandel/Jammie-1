@@ -27,3 +27,11 @@ test('invalid links give actionable errors', async () => {
   for (const url of ['javascript:alert(1)', '127.0.0.1', 'http://user:pass@example.com']) await assert.rejects(rankInput(query(url), brands));
   await assert.rejects(rankInput(query('https://instagram.com.fake.com/reel/ABC','reel'), brands));
 });
+
+test('website input rejects internal and oversized hostnames before sector lookup', async () => {
+  const website = async () => assert.fail('Unexpected website lookup');
+  const label = 'a'.repeat(63);
+  for (const url of ['store.lan', 'shop.corp', label + 'a.com', [label, label, label, label].join('.')]) {
+    await assert.rejects(rankInput(query(url), brands, {website}), /Enter a public website/);
+  }
+});
